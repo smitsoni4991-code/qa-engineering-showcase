@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA Metrics Dashboard — Smit Soni</title>
+  <meta name="description" content="Interactive Quality Assurance metrics dashboard showcasing defect trends, test coverage, automation ROI, and release readiness scoring." />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Header -->
+  <header id="dashboard-header">
+    <div class="header-left">
+      <div class="logo-mark">QA</div>
+      <div>
+        <h1>Quality Engineering Dashboard</h1>
+        <p class="header-subtitle">Release Readiness & Metrics Intelligence</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="header-meta">
+        <span class="meta-item">
+          <span class="status-dot live"></span>
+          Live Data
+        </span>
+        <span class="meta-item">📅 Sprint 24 — Q3 2026</span>
+      </div>
+      <div class="header-author">
+        <img src="https://ui-avatars.com/api/?name=Smit+Soni&background=7c6aff&color=fff&size=40&rounded=true&bold=true" alt="Smit Soni" class="author-avatar" />
+        <div>
+          <span class="author-name">Smit Soni</span>
+          <span class="author-role">Sr. QA Analyst</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- KPI Cards Row -->
+  <section class="kpi-row" id="kpi-section">
+    <div class="kpi-card" id="kpi-total-tests">
+      <div class="kpi-icon purple">🧪</div>
+      <div class="kpi-content">
+        <span class="kpi-value" data-target="1247">0</span>
+        <span class="kpi-label">Total Test Cases</span>
+        <span class="kpi-trend up">↑ 12% from last sprint</span>
+      </div>
+    </div>
+    <div class="kpi-card" id="kpi-pass-rate">
+      <div class="kpi-icon green">✅</div>
+      <div class="kpi-content">
+        <span class="kpi-value" data-target="96.8" data-suffix="%">0</span>
+        <span class="kpi-label">Pass Rate</span>
+        <span class="kpi-trend up">↑ 2.3% improvement</span>
+      </div>
+    </div>
+    <div class="kpi-card" id="kpi-automation">
+      <div class="kpi-icon cyan">🤖</div>
+      <div class="kpi-content">
+        <span class="kpi-value" data-target="73" data-suffix="%">0</span>
+        <span class="kpi-label">Automation Coverage</span>
+        <span class="kpi-trend up">↑ 8% from Q2</span>
+      </div>
+    </div>
+    <div class="kpi-card" id="kpi-defect-leakage">
+      <div class="kpi-icon orange">🛡️</div>
+      <div class="kpi-content">
+        <span class="kpi-value" data-target="2.1" data-suffix="%">0</span>
+        <span class="kpi-label">Defect Leakage</span>
+        <span class="kpi-trend down">↓ 35% reduction YoY</span>
+      </div>
+    </div>
+    <div class="kpi-card" id="kpi-cycle-time">
+      <div class="kpi-icon pink">⏱️</div>
+      <div class="kpi-content">
+        <span class="kpi-value" data-target="3.2" data-suffix=" days">0</span>
+        <span class="kpi-label">Avg Cycle Time</span>
+        <span class="kpi-trend down">↓ 20% faster</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Charts Grid -->
+  <section class="charts-grid">
+    <!-- Row 1 -->
+    <div class="chart-card wide" id="defect-trends-card">
+      <div class="chart-header">
+        <div>
+          <h3>Defect Trends</h3>
+          <p class="chart-subtitle">Defects found vs. escaped to production over sprints</p>
+        </div>
+        <div class="chart-actions">
+          <button class="chart-btn active" data-range="6m">6M</button>
+          <button class="chart-btn" data-range="1y">1Y</button>
+          <button class="chart-btn" data-range="all">All</button>
+        </div>
+      </div>
+      <canvas id="defectTrendsChart"></canvas>
+    </div>
+
+    <div class="chart-card" id="severity-card">
+      <div class="chart-header">
+        <div>
+          <h3>Severity Distribution</h3>
+          <p class="chart-subtitle">Current sprint open defects</p>
+        </div>
+      </div>
+      <canvas id="severityChart"></canvas>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="chart-card" id="coverage-card">
+      <div class="chart-header">
+        <div>
+          <h3>Test Coverage by Module</h3>
+          <p class="chart-subtitle">Automation coverage heatmap</p>
+        </div>
+      </div>
+      <div class="coverage-heatmap" id="coverageHeatmap">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <div class="chart-card" id="automation-roi-card">
+      <div class="chart-header">
+        <div>
+          <h3>Automation ROI</h3>
+          <p class="chart-subtitle">Manual vs. automated execution time (hours)</p>
+        </div>
+      </div>
+      <canvas id="automationROIChart"></canvas>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="chart-card" id="velocity-card">
+      <div class="chart-header">
+        <div>
+          <h3>Sprint Velocity</h3>
+          <p class="chart-subtitle">Test cases planned vs. executed per sprint</p>
+        </div>
+      </div>
+      <canvas id="velocityChart"></canvas>
+    </div>
+
+    <div class="chart-card" id="release-readiness-card">
+      <div class="chart-header">
+        <div>
+          <h3>Release Readiness Scorecard</h3>
+          <p class="chart-subtitle">Go/No-Go assessment</p>
+        </div>
+        <span class="readiness-badge go" id="readiness-verdict">GO</span>
+      </div>
+      <div class="readiness-grid" id="readinessGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Defect Aging Table -->
+  <section class="table-section">
+    <div class="chart-card full-width" id="defect-aging-card">
+      <div class="chart-header">
+        <div>
+          <h3>Defect Aging Report</h3>
+          <p class="chart-subtitle">Open defects by severity and age</p>
+        </div>
+        <div class="chart-actions">
+          <button class="chart-btn active">All</button>
+          <button class="chart-btn">Critical</button>
+          <button class="chart-btn">High</button>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table id="defect-aging-table">
+          <thead>
+            <tr>
+              <th>Defect ID</th>
+              <th>Summary</th>
+              <th>Severity</th>
+              <th>Component</th>
+              <th>Age (Days)</th>
+              <th>Status</th>
+              <th>Assignee</th>
+            </tr>
+          </thead>
+          <tbody id="defectTableBody">
+            <!-- Rendered by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer id="dashboard-footer">
+    <p>Built by <strong>Smit Soni</strong> — Sr. Quality Assurance Analyst | <a href="https://linkedin.com/in/smitsoni1" target="_blank">LinkedIn</a> | <a href="https://github.com/smitsoni4991-code" target="_blank">GitHub</a></p>
+  </footer>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

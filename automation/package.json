@@ -1,0 +1,26 @@
+{
+  "name": "qa-engineering-showcase",
+  "version": "1.0.0",
+  "description": "Enterprise-grade QA Engineering Showcase — Playwright E2E automation framework with POM, data-driven testing, API validation, and CI/CD integration",
+  "author": "Smit Soni",
+  "license": "MIT",
+  "scripts": {
+    "test": "playwright test",
+    "test:e2e": "playwright test tests/e2e/",
+    "test:api": "playwright test tests/api/",
+    "test:visual": "playwright test tests/visual/",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:ci": "playwright test --reporter=github",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
